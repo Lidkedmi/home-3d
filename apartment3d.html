@@ -81,7 +81,7 @@ const S = 52, OX = 365, OY = 415, WALL_H = 1.25;
 let TX = 0, TY = 0; const zone = (dx = 0, dy = 0) => { TX = dx; TY = dy; };   // rigid shift applied to furniture groups
 const X = px => (px + TX - OX) / S, Z = py => (py + TY - OY) / S;
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: Q.has('shot'), powerPreference: 'high-performance' });
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const DPR = Q.has('shot') ? 2 : Math.min(devicePixelRatio, TOUCH ? 1.5 : 2);
 renderer.setPixelRatio(DPR);
@@ -97,7 +97,7 @@ scene.background = new THREE.Color('#e9e6e1');
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 1, 90);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.screenSpacePanning = false; controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE }; controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }; controls.listenToKeyEvents(window); controls.minDistance = 2.5; controls.maxDistance = 70; controls.maxPolarAngle = Math.PI / 2 - 0.05;
+controls.enableDamping = true; controls.dampingFactor = 0.22; controls.rotateSpeed = 0.9; controls.panSpeed = 1.0; controls.zoomSpeed = 0.9;   // tight response: the view follows the mouse with almost no lag controls.screenSpacePanning = false; controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE }; controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }; controls.listenToKeyEvents(window); controls.minDistance = 2.5; controls.maxDistance = 70; controls.maxPolarAngle = Math.PI / 2 - 0.05;
 
 scene.add(new THREE.HemisphereLight('#ffffff', '#cdbfae', 0.35));
 const sun = new THREE.DirectionalLight('#ffe6c4', 2.3);
@@ -690,9 +690,10 @@ function walkStep(dt) {
 }
 window.__walk = walk; window.__setWalk = setWalk;
 if (Q.has('walk')) { setWalk(true); const a = (Q.get('walk') || '').split(',').map(Number); if (a.length >= 3 && a.every(isFinite)) { camera.position.set(X(a[0]), EYE, Z(a[1])); walk.yaw = a[2]; applyLook(); } }
-renderer.shadowMap.autoUpdate = false; let frameN = 0;
+renderer.shadowMap.autoUpdate = false; let frameN = 0, dpr = DPR, slow = 0, fast = 0;   // adaptive resolution keeps dragging smooth on slower GPUs
 renderer.setAnimationLoop(() => {
   const dt = clock.getDelta(); if (frameN++ < 4) renderer.shadowMap.needsUpdate = true;
+  if (!Q.has('shot') && frameN > 30 && dt < .5) { if (dt > 1 / 40) { fast = 0; if (++slow > 12 && dpr > .75) { dpr = Math.max(.75, dpr - .25); renderer.setPixelRatio(dpr); composer?.setPixelRatio?.(dpr); slow = 0; } } else { slow = 0; if (dt < 1 / 58 && ++fast > 600 && dpr < DPR) { dpr = Math.min(DPR, dpr + .25); renderer.setPixelRatio(dpr); fast = -1200; } } }
   if (fly) { fly.k = Math.min(1, fly.k + dt / 1.1); const e = fly.k < .5 ? 2 * fly.k * fly.k : 1 - Math.pow(-2 * fly.k + 2, 2) / 2; camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.k >= 1) fly = null; }
   if (walk.on) walkStep(Math.min(dt, .1)); else controls.update();
   if (!walk.on) { const dc = camera.position.distanceTo(controls.target), nn = Math.max(.3, dc * .25), ff = dc + 45; if (Math.abs(nn - camera.near) > camera.near * .05) { camera.near = nn; camera.far = ff; camera.updateProjectionMatrix(); } }
