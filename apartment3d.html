@@ -139,6 +139,7 @@ const tileTex = (base, line, lw = 3) => canvasTex(512, (g, n) => {   // 2x2 tile
   g.strokeStyle = line; g.lineWidth = lw;
   for (let i = 0; i <= 2; i++) { g.beginPath(); g.moveTo(i * n / 2, 0); g.lineTo(i * n / 2, n); g.stroke(); g.beginPath(); g.moveTo(0, i * n / 2); g.lineTo(n, i * n / 2); g.stroke(); }
 });
+const porcTex = tileTex('#e6e1d7', '#cfc9bd', 1.5);
 const bathTex = tileTex('#d9d4cb', '#c2bcb1'), balcTex = tileTex('#cfc6b6', '#b6ac9b'), concTex = tileTex('#c6c4c0', '#b3b1ad');
 const noiseTex = canvasTex(256, (g, n) => { const d = g.createImageData(n, n); for (let i = 0; i < d.data.length; i += 4) { const v = 90 + rnd() * 165; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }, 3);
 noiseTex.colorSpace = THREE.NoColorSpace;
@@ -235,12 +236,12 @@ function glow(cx, cy, h, intensity = 3, dist = 4.5) { const l = new THREE.PointL
 const ground = mesh(new THREE.PlaneGeometry(90, 90), mat.ground, false); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.12; scene.add(ground);
 B(40, 32, 285, 246, 0.1, mat.lobby, -0.1);
 // geometry below is calibrated to the written dimensions of the sale plan (apt 27 mirrored): x = 62 + (1356.8 - plan_cm) * .52, y = 662 + (plan_cm - 1257.8) * .52
-floor(51, 280, 637, 348, woodTex, 2.4); floor(388, 628, 300, 47.3, woodTex, 2.4);
-floor(324, 41, 138, 240, woodTex, 2.4); floor(461.8, 134.8, 200, 166, woodTex, 2.4);
+floor(51, 280, 637, 348, porcTex, 1.6, 0, .38); floor(388, 628, 300, 47.3, porcTex, 1.6, 0, .38);
+floor(324, 41, 138, 240, porcTex, 1.6, 0, .38); floor(461.8, 134.8, 200, 166, porcTex, 1.6, 0, .38);
 { const cm = M('#f6f4ef', .95, { emissive: '#f6f4ef', emissiveIntensity: .42 }); for (const r of [[51, 280, 637, 348], [388, 628, 300, 47.3], [324, 41, 138, 240], [461.8, 134.8, 200, 166]]) up(B(...r, .08, cm, CEIL)); }
-floor(340.7, 51.6, 90.1, 88.3, bathTex, 1.2, 0.004); floor(440.8, 51.6, 125.7, 83.2, concTex, 1.2, 0.004);
-floor(337.1, 145.1, 124.7, 98.8, bathTex, 1.2, 0.004); floor(437.8, 527.4, 70.9, 134.6, bathTex, 1.2, 0.004);
-floor(62, 628, 326, 166, balcTex, 1.6, -0.02, .8); floor(388, 675.3, 293.5, 79.4, balcTex, 1.6, -0.02, .8);
+floor(340.7, 51.6, 90.1, 88.3, bathTex, .66, 0.004); floor(440.8, 51.6, 125.7, 83.2, concTex, .66, 0.004);
+floor(337.1, 145.1, 124.7, 98.8, bathTex, .66, 0.004); floor(437.8, 527.4, 70.9, 134.6, bathTex, .66, 0.004);
+floor(62, 628, 326, 166, balcTex, .66, -0.02, .8); floor(388, 675.3, 293.5, 79.4, balcTex, .66, -0.02, .8);
 
 // ---------- walls ----------
 [[40,280.4,34.1,15.4],[126.6,280.4,210.1,15.4],[50.6,295.8,11.4,329.8],[324,51.6,13.1,244.2],[324,41.2,247.6,10.4],
@@ -248,12 +249,11 @@ floor(62, 628, 326, 166, balcTex, 1.6, -0.02, .8); floor(388, 675.3, 293.5, 79.4
  [674.7,316.8,12.9,39.7],[674.7,429.3,12.9,77.6],[674.7,579.7,12.9,82.3],
  [40,625.6,34,17.6],[198.8,625.6,99.8,17.6],[361,625.6,74.8,49.7],[435.8,662,21,13.3],[488,662,199.6,13.3]].forEach(r => wall(...r, 'out'));
 [[337.1,51.6,3.6,88.3],[430.8,125.3,10,9.5],[430.8,134.8,31,10.3],[337.1,139.9,8.4,5.2],[371.5,139.9,13.3,5.2],[337.1,243.9,43.6,7.8],[425.9,243.9,35.9,7.8],
- [337.1,288.6,31.2,7.2],[368.3,288.6,26,20.4],[389,309,5.3,65],
+ [337.1,288.6,31.2,7.2],[368.3,288.6,26,20.4],[389,309,5.3,98.3],
  [461.8,316.8,5.2,85.6],[461.8,402.4,46.3,7.5],[503.4,409.9,4.7,4.1],[503.4,457.2,4.7,7.8],[496.1,465,178.6,5.1],[389,465,65.5,5.1],
  [428.1,470.1,7.7,52.1],[435.8,470.1,18.7,52.1],[428.1,522.2,9.7,103.4],[435.8,625.6,2,36.4],[437.8,522.2,76.1,5.2],[508.7,527.4,5.2,53.6],[508.7,621,5.2,41]].forEach(r => wall(...r, 'in'));
 [[42,643.2,20,157],[40,793,355,7],[388,754.7,7,38.3],[395,754.7,293,6.2],[681.5,675.3,6.4,79.4]].forEach(r => wall(...r, 'par', 1.05));
 wall(566.5, 51.6, 5.1, 83.2, 'in', 1.2);
-B(267.1, 537.6, 13, 88, WALL_H, mat.wall); caps.add(B(267.1, 537.6, 13, 88, .02, mat.capIn, WALL_H)); up(B(267.1, 537.6, 13, 88, CEIL - WALL_H, mat.wall, WALL_H)); solid([267.1, 537.6, 13, 88]);   // TV wall, full height
 win(74, 626, 124.8, 6, 0); win(298.6, 625.6, 62.4, 17.6, 0.95); win(456.8, 662, 31.2, 13.3, 1.0);
 win(345.5, 139.9, 26, 5.2, 0.9); win(430.8, 51.6, 10, 73.7, 1.0);   // bathroom window to the service balcony, service-balcony window to the laundry hideaway
 win(640.7, 240.9, 20.8, 52, 0.9); win(674.7, 356.5, 12.9, 72.8, 0.9); win(674.7, 506.9, 12.9, 72.8, 0.9);
@@ -352,21 +352,19 @@ function frameArt(x, y, w, d, elev, h, tex) { B(x, y, w, d, h, mat.oak, elev); c
 
 // ================= LIVING ROOM – sofa on the west wall, TV on the new kitchen wall =================
 zone(0, -3.4);
-sofa(88, 552, -1, 0, 2.5, 1, mat.boucle, mat.boucleDark, [mat.terracotta, mat.olive, mat.cream, mat.ochre]);
+sofa(214, 545, 1, 0, 2.5, 1, mat.boucle, mat.boucleDark, [mat.terracotta, mat.olive, mat.cream, mat.ochre]);
 // nesting coffee tables – travertine + oak
-zone(-1.5, -3.4);
+zone(-55, -45);
 C(178, 574, .43, .05, mat.trav, .33); C(178, 574, .3, .33, mat.trav, 0, .26);
 C(206, 537, .27, .035, mat.oak, .42); for (const a of [0, 2.1, 4.2]) C(206 + Math.cos(a) * 10, 537 + Math.sin(a) * 10, .012, .42, mat.blackMetal);
 { const g = G(178, 574); books(g, -.12, .08, .38); vase(g, .16, -.1, .38, mat.potTerra, .9); lc(g, -.02, -.2, .11, .02, .38, mat.brass); lc(g, -.02, -.2, .035, .07, .4, mat.cream); }
-// TV wall: fluted oak panel + floating console
-zone(-2.9, -3.4);
-B(266.5, 541, 3.5, 88, WALL_H, mat.slat); up(B(266.5, 541, 3.5, 88, CEIL - WALL_H, mat.slat, WALL_H));   // slat cladding over the whole TV wall
-B(249, 548, 17.5, 76, .3, mat.oak, .2, .012); B(249, 548, 17.5, 76, .012, mat.blackMetal, .5);
-B(263, 554, 2, 63, .66, mat.screen, .58, .006); B(254, 568, 6, 34, .05, mat.black, .515);
-{ const g = G(257, 618); vase(g, 0, 0, .515, mat.pot, 1.1); } { const g = G(257, 553); books(g, 0, 0, .515); }
+// TV on the party wall with a floating console
+zone(0, -3.4);
+B(62.5, 548, 17.5, 76, .3, mat.oak, .2, .012); B(62.5, 548, 17.5, 76, .012, mat.blackMetal, .5);
+B(62.6, 554, 2, 63, .66, mat.screen, .58, .006); B(68, 568, 6, 34, .05, mat.black, .515);
+{ const g = G(71, 618); vase(g, 0, 0, .515, mat.pot, 1.1); } { const g = G(71, 553); books(g, 0, 0, .515); }
 // accent armchair + side table + arc lamp
 zone(0, -3.4);
-frameArt(62.2, 520, 1.6, 64, .72, .5, art[0]);
 
 // ================= DINING =================
 zone(0, 5);
@@ -387,33 +385,28 @@ B(136, 291, 62, 16, .3, mat.oak, .12, .012); for (const xx of [139, 193]) B(xx, 
 zone(-6.6, 5.8);
 B(90, 300, 34, 22, .012, mat.charcoalF, .001);      // door mat
 
-// ================= KITCHEN – two parallel runs, window between them =================
+// ================= KITCHEN – L shape as drawn in the sale plan =================
 {
-  zone(-2.9, -.4);
+  zone();
   const kg = M('#b3aa9c', .6), kt = T(stoneTex('#d6cfc3', '#a39a8c'), .38), kb = mat.blackMetal;
-  // run A – tall cabinet wall on the east side: fridge, oven tower, sink niche, end unit
-  B(397, 471, 34, 74, WALL_H, kg); B(397, 608, 34, 18, WALL_H, kg); up(B(397, 471, 34, 74, 2.35 - WALL_H, kg, WALL_H)); up(B(397, 608, 34, 18, 2.35 - WALL_H, kg, WALL_H)); up(B(397, 545, 34, 63, .75, kg, 1.6));
-  solid([397, 471, 34, 155], [283, 473, 49, 152]);
-  B(397, 545, 34, 63, .82, kg, .08); B(399, 545, 32, 63, .08, mat.black, 0); B(395.5, 545, 35.5, 63, .035, kt, .9); B(428, 545, 3, 63, .32, kt, .93);
-  for (const yy of [489.5, 513, 566, 587]) B(396.6, yy - .3, .6, .6, yy < 540 ? WALL_H - .02 : .8, mat.black, yy < 540 ? .01 : .09);
-  for (const yy of [486.5, 491.5]) B(395.6, yy, 1, 1, .45, kb, .7);
-  B(396.2, 517, .8, 24, .45, mat.screen, .66); B(395.8, 519, .6, 20, .015, kb, 1.14);
-  B(405, 562, 21, 28, .006, mat.steel, .936);
-  { const g = G(427, 576, 1, 0); lc(g, 0, 0, .014, .3, .935, kb); const s = lc(g, 0, .08, .011, .16, 1.22, kb); s.rotation.x = Math.PI / 2; }
-  { const g = G(414, 598); lb(g, 0, 0, .16, .22, .26, .935, mat.steel, .02); }
-  { const tile = (h) => { const t = canvasTex(256, (g, n) => { g.fillStyle = '#ece7dd'; g.fillRect(0, 0, n, n); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(4, 4, n - 8, n * .45); g.strokeStyle = '#bdb6a8'; g.lineWidth = 5; g.strokeRect(0, 0, n, n); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(88 / S / .3, h / .3); return T(t, .25); };
-    B(283, 538, .7, 88, WALL_H, tile(WALL_H)); up(B(283, 538, .7, 88, CEIL - WALL_H, tile(CEIL - WALL_H), WALL_H)); }   // ceramic tiles on the kitchen face of the TV wall
-  // run B – island run along the TV wall, gas hob at the window end, waterfall end to the north
-  B(284, 538, 47, 87, .82, kg, .08); B(299, 484, 32, 57, .82, kg, .08); B(286, 543, 43, 80, .08, mat.black, 0); B(301, 486, 28, 55, .08, mat.black, 0); B(283, 473, 49, 152.8, .04, kt, .9);
-  for (let i = 1; i < 5; i++) B(330.8, 470 + i * 31 - .3, .5, .6, .8, mat.black, .09);
-  for (let i = 1; i < 5; i++) B(331.2, 470 + i * 31 + 3, .6, 8, .014, kb, .8);
-  B(292, 577, 31, 38, .012, mat.black, .94);
-  for (const [cx, cy, r] of [[300, 586, .045], [315, 586, .045], [300, 607, .045], [315, 607, .045], [307.5, 596.5, .06]]) { C(cx, cy, r, .012, mat.frame, .952); C(cx, cy, r * .55, .016, mat.brass, .952); }
-  for (const cy of [586, 607]) B(294, cy - .4, 27, .8, .012, kb, .966); for (const cx of [300, 315]) B(cx - .4, 580, .8, 32, .012, kb, .966);
-  { const g = G(307, 505); lc(g, 0, 0, .15, .05, .94, mat.walnut, .19); for (const [x, z, m] of [[-.05, 0, mat.ochre], [.06, .04, mat.terracotta], [.02, -.07, mat.leaf2]]) ls(g, x, 1.0, z, .05, m, 1, 1, 1, 1); lb(g, .02, .62, .36, .26, .025, .94, mat.walnut, .01); }
-  
-  glow(307, 524, 1.25, 3.2, 4.5);
-  stool(269, 489, -1, 0); stool(269, 523, -1, 0);
+  const bs = (w, h) => { const t = canvasTex(256, (g, n) => { g.fillStyle = '#ece7dd'; g.fillRect(0, 0, n, n); g.strokeStyle = '#bdb6a8'; g.lineWidth = 6; g.strokeRect(0, 0, n, n); }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / .2, h / .2); return T(t, .25); };   // 20x20 wall tiles above the lower cabinets
+  // east wall: fridge, tall oven unit, then lower cabinets with wall cabinets above
+  B(394, 472.5, 34.1, 47.5, WALL_H, mat.steel, 0, .01); up(B(394, 472.5, 34.1, 47.5, 1.85 - WALL_H, mat.steel, WALL_H)); B(393.6, 496, .5, .5, WALL_H - .02, mat.black, .01); for (const yy of [492.5, 498.5]) B(393, yy, 1, 1, .5, kb, .65);
+  B(396.9, 520.4, 31.2, 33, WALL_H, kg); up(B(396.9, 520.4, 31.2, 33, 2.35 - WALL_H, kg, WALL_H)); B(396.2, 523, .8, 28, .45, mat.screen, .66); B(395.8, 525, .6, 24, .015, kb, 1.14);
+  B(396.9, 553.4, 31.2, 41, .82, kg, .08); B(398.9, 553.4, 29.2, 41, .08, mat.black, 0); B(395.9, 553.4, 32.2, 72.2, .04, kt, .9);
+  up(B(410, 553.4, 18.1, 60, .75, kg, 1.5)); for (const yy of [573.4, 593.4]) up(B(409.6, yy - .3, .5, .6, .75, mat.black, 1.5));
+  B(427.4, 553.4, .7, 72.2, WALL_H - .94, bs(72.2 / S, WALL_H - .94), .94); up(B(427.4, 553.4, .7, 72.2, 1.5 - WALL_H, bs(72.2 / S, 1.5 - WALL_H), WALL_H));
+  B(396.6, 573.4, .5, .6, .8, mat.black, .09);
+  // south wall under the window: sink next to the corner, gas hob at the end that faces the living room
+  B(271.5, 594.4, 125.4, 31.2, .82, kg, .08); B(271.5, 596.4, 125.4, 29.2, .08, mat.black, 0); B(271.5, 593.4, 124.4, 32.2, .04, kt, .9);
+  for (const xx of [302.7, 333.9, 365.1]) B(xx - .3, 594.1, .6, .5, .8, mat.black, .09);
+  for (const [x0, w] of [[271.5, 27.1], [361, 66.4]]) { B(x0, 624.9, w, .7, WALL_H - .94, bs(w / S, WALL_H - .94), .94); up(B(x0, 624.9, w, .7, 1.5 - WALL_H, bs(w / S, 1.5 - WALL_H), WALL_H)); }
+  B(361, 598, 26, 22, .006, mat.steel, .936); { const g = G(374, 622, 0, 1); lc(g, 0, 0, .014, .3, .935, kb); const sp = lc(g, 0, .08, .011, .16, 1.22, kb); sp.rotation.x = Math.PI / 2; }
+  B(273, 596, 30, 27, .012, mat.black, .94);
+  for (const [cx, cy, r] of [[280.5, 603, .045], [295.5, 603, .045], [280.5, 616.5, .045], [295.5, 616.5, .045]]) { C(cx, cy, r, .012, mat.frame, .952); C(cx, cy, r * .55, .016, mat.brass, .952); }
+  { const g = G(335, 610); lc(g, 0, 0, .15, .05, .94, mat.walnut, .19); for (const [x, z, m] of [[-.05, 0, mat.ochre], [.06, .04, mat.terracotta], [.02, -.07, mat.leaf2]]) ls(g, x, 1.0, z, .05, m, 1, 1, 1, 1); }
+  solid([394, 472.5, 34.1, 153.1], [271.5, 594.4, 125.4, 31.2]);
+  glow(350, 560, 1.25, 3.2, 4.5);
 }
 
 // ================= MASTER BEDROOM =================
@@ -516,10 +509,11 @@ function label(text, px, py, h = 1.35) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, toneMapped: false }));
   s.scale.set(w / 68 * .34, .34, 1); s.position.set(X(px), h, Z(py)); labels.add(s);
 }
-label('סלון', 165, 597); label('פינת אוכל', 300, 312); label('מטבח', 355, 598); label('ממ"ד', 575, 250);
+label('סלון', 150, 600); label('פינת אוכל', 300, 312); label('מטבח', 345, 540); label('ממ"ד', 575, 250);
 label('חדר שינה', 588, 449); label('חדר הורים', 598, 542); label('אמבטיה', 385, 200); label('כביסה', 385, 100); label('מסתור כביסה', 500, 96, 1.25);
 label('רחצת הורים', 473, 578); label('מרפסת', 250, 720); label('מרפסת', 540, 708); label('מסדרון', 428, 356); label('לובי קומתי', 180, 150, .6);
-label('כניסה', 100, 264, 1.2);
+label('כניסה', 100, 264, 1.2); label('הכנה למזגן', 517, 289, 1.0);
+up(B(497, 300.2, 40, 1, .3, mat.white, 2.25));
 if (Q.has('nolabels')) labels.visible = false;
 // ---------- dimensions layer (cm, as written on the sale plan) – overlay scene, so it is drawn only in the drone views, never in walk mode ----------
 const dims = new THREE.Group(); dims.visible = Q.has('dims'); labelScene.add(dims);
@@ -538,8 +532,8 @@ const dims = new THREE.Group(); dims.visible = Q.has('dims'); labelScene.add(dim
   [[474.9, 205, 640.7, 205, '319'], [520, 150.4, 520, 301.2, '290', .8], [467, 345, 674.7, 345, '399'], [640, 316.8, 640, 465, '285'],
    [513.9, 612, 674.7, 612, '309'], [530, 470.1, 530, 662, '369'], [437.8, 548, 508.7, 548, '136'], [497, 527.4, 497, 662, '259', .72],
    [337.1, 160, 461.8, 160, '240'], [440, 145.1, 440, 243.9, '190', .62], [340.7, 125, 430.8, 125, '173'], [415, 51.6, 415, 139.9, '170', .32],
-   [440.8, 122, 566.5, 122, '~242'], [528, 51.6, 528, 134.8, '160', .3], [280.1, 500, 428.1, 500, '285'], [380, 470.1, 380, 625.6, '299'],
-   [62, 560, 267.1, 560, '394'], [120, 295.8, 120, 625.6, '634', .45], [62, 335, 389, 335, '629', .32], [394.3, 430, 461.8, 430, '~130'],
+   [440.8, 122, 566.5, 122, '~242'], [528, 51.6, 528, 134.8, '160', .3], [271.5, 585, 428.1, 585, '301'], [380, 470.1, 380, 625.6, '299'],
+   [62, 470, 271.5, 470, '403'], [120, 295.8, 120, 625.6, '634', .45], [62, 335, 389, 335, '629', .32], [394.3, 430, 461.8, 430, '~130'],
    [66.6, 775, 388, 775, '622'], [340, 643.2, 340, 800, '303', .3], [389.9, 742, 687.9, 742, '574'], [612, 675.3, 612, 760.9, '165']].forEach(d => dim(...d));
 }
 { const b = document.getElementById('dimBtn'); b.classList.toggle('on', dims.visible); b.onclick = () => { dims.visible = !dims.visible; b.classList.toggle('on', dims.visible); }; }
@@ -572,7 +566,7 @@ let fly = null; const clock = new THREE.Clock();
 function flyTo(p, t, raw) { if (!raw) p = fit(p, t); fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new THREE.Vector3(...p), t1: new THREE.Vector3(...t), k: 0 }; }
 controls.addEventListener('start', () => fly = null);
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { setWalk(false); flyTo(...(views[b.dataset.view] || views.drone)); [...document.getElementById('rooms').children].forEach(c => c.classList.remove('on')); });
-const rooms = [['רחצת הורים',437.8,527.4,508.7,662],['כביסה',340.7,51.6,430.8,139.9],['אמבטיה',337.1,145.1,461.8,243.9],['ממ"ד',474.9,150.4,640.7,301.2],['חדר שינה',467,316.8,674.7,465],['חדר הורים',455.8,470.1,674.7,662],['מטבח',280.1,470.1,428.1,625.6],['מסדרון',394.3,251.7,461.8,465],['סלון',62,400,267,625.6],['פינת אוכל',62,295.8,389,470],['מרפסת סלון',62,643,388,793],['מרפסת חדרים',388,675.3,681.5,754.7]];
+const rooms = [['רחצת הורים',437.8,527.4,508.7,662],['כביסה',340.7,51.6,430.8,139.9],['אמבטיה',337.1,145.1,461.8,243.9],['ממ"ד',474.9,150.4,640.7,301.2],['חדר שינה',467,316.8,674.7,465],['חדר הורים',455.8,470.1,674.7,662],['מטבח',300,470.1,428.1,625.6],['מסדרון',394.3,251.7,461.8,465],['סלון',62,400,300,625.6],['פינת אוכל',62,295.8,389,470],['מרפסת סלון',62,643,388,793],['מרפסת חדרים',388,675.3,681.5,754.7]];
 const chips = document.getElementById('rooms'), panel = document.getElementById('ui');
 const help = document.getElementById('help');
 if (TOUCH) help.innerHTML = '<b>נגיעה בחדר</b> – כניסה אליו · <b>אצבע אחת</b> – הזזה<br><b>סיבוב שתי אצבעות</b> – סיבוב · <b>צביטה</b> – זום · <b>שתי אצבעות למעלה/למטה</b> – הטיה';
